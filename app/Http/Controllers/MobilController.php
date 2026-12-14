@@ -54,7 +54,7 @@ class MobilController extends Controller
     public function show($id)
     {
         $mobil = $this->cari($id)->load(['kategori', 'tenant']);
-        $service = $mobil->riwayatService()->orderByDesc('tanggal_service')->orderByDesc('id_service')->get();
+        $service = $this->daftarService($mobil);
 
         return view('mobil.show', ['mobil' => $mobil, 'service' => $service, 'prefix' => 'mitra']);
     }
@@ -88,9 +88,12 @@ class MobilController extends Controller
 
     public function edit($id)
     {
+        $mobil = $this->cari($id);
+
         return view('mitra.mobil.form', [
-            'mobil' => $this->cari($id),
+            'mobil' => $mobil,
             'kategori' => $this->daftarKategori(),
+            'service' => $this->daftarService($mobil),
         ]);
     }
 
@@ -136,6 +139,12 @@ class MobilController extends Controller
         return Validasi::pesan() + [
             'date' => 'Format :attribute belum benar.',
         ];
+    }
+
+    /** Riwayat service satu mobil, terbaru di atas. Dipakai halaman detail dan halaman ubah. */
+    private function daftarService(Mobil $mobil)
+    {
+        return $mobil->riwayatService()->orderByDesc('tanggal_service')->orderByDesc('id_service')->get();
     }
 
     private function cari($id): Mobil

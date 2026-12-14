@@ -81,9 +81,15 @@ class RiwayatServiceController extends Controller
         return auth()->user()->hasRole('admin') ? 'admin' : 'mitra';
     }
 
+    /**
+     * Mitra mengelola service lewat halaman Ubah mobil, jadi kembali ke sana.
+     * Super admin tidak punya halaman Ubah, jadi kembali ke halaman detail.
+     */
     private function kembali(Mobil $mobil)
     {
-        return redirect()->route($this->prefix() . '.mobil.show', $mobil->id_mobil);
+        $rute = $this->prefix() === 'mitra' ? 'mitra.mobil.edit' : 'admin.mobil.show';
+
+        return redirect()->route($rute, $mobil->id_mobil);
     }
 
     /** Mitra hanya boleh menyentuh mobil tenant-nya sendiri; super admin bebas. */

@@ -32,13 +32,17 @@
                     <tr class="{{ $m->status === 'nonaktif' ? 'is-muted' : '' }}">
                         <td>
                             <div class="unit-cell">
-                                @if ($m->foto)
-                                    <img class="thumb" src="{{ asset('storage/' . $m->foto) }}" alt="">
-                                @else
-                                    <span class="thumb-svg">@include('partials.car', ['m' => []])</span>
-                                @endif
+                                <a href="{{ route('mitra.mobil.show', $m->id_mobil) }}">
+                                    @if ($m->foto)
+                                        <img class="thumb" src="{{ asset('storage/' . $m->foto) }}" alt="">
+                                    @else
+                                        <span class="thumb-svg">@include('partials.car', ['m' => []])</span>
+                                    @endif
+                                </a>
                                 <div>
-                                    <strong>{{ $m->merek }} {{ $m->model }}</strong>
+                                    <a href="{{ route('mitra.mobil.show', $m->id_mobil) }}" class="unit-link">
+                                        <strong>{{ $m->merek }} {{ $m->model }}</strong>
+                                    </a>
                                     <span class="sub">{{ $m->tahun }} · {{ $m->warna ?? '-' }}</span>
                                 </div>
                             </div>
@@ -51,7 +55,6 @@
                         <td><x-status :s="$m->status" /></td>
                         <td>
                             <div class="actions">
-                                <a class="btn btn-line btn-sm" href="{{ route('mitra.mobil.show', $m->id_mobil) }}">Detail</a>
                                 <a class="btn btn-line btn-sm" href="{{ route('mitra.mobil.edit', $m->id_mobil) }}">Ubah</a>
                                 @if ($m->status !== 'nonaktif')
                                     <form method="POST" action="{{ route('mitra.mobil.destroy', $m->id_mobil) }}"
