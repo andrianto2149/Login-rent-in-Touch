@@ -64,4 +64,7 @@
             <a class="btn btn-line" href="{{ route('mitra.mobil.index') }}">Batal</a>
         </div>
     </form>
+     @if ($edit)
+        @include('mobil._riwayat-service', ['prefix' => 'mitra', 'kelola' => true])
+    @endif
 @endsection

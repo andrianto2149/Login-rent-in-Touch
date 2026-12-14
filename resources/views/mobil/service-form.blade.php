@@ -3,13 +3,17 @@
 @php
     $edit = (bool) $service;
     $nama = $mobil->merek . ' ' . $mobil->model;
-    $kembali = route($prefix . '.mobil.show', $mobil->id_mobil);
+    // Mitra mengelola service lewat halaman Ubah mobil; super admin lewat halaman detail.
+    $kembali = $prefix === 'mitra'
+        ? route('mitra.mobil.edit', $mobil->id_mobil)
+        : route('admin.mobil.show', $mobil->id_mobil);
+    $labelKembali = $prefix === 'mitra' ? 'Kembali ke ubah mobil' : 'Kembali ke detail mobil';
 @endphp
 
 @section('title', $edit ? 'Ubah Riwayat Service' : 'Tambah Riwayat Service')
 
 @section('content')
-    <a class="back-link" href="{{ $kembali }}">← Kembali ke detail mobil</a>
+    <a class="back-link" href="{{ $kembali }}">← {{ $labelKembali }}</a>
     <h1>{{ $edit ? 'Ubah riwayat service' : 'Tambah riwayat service' }}</h1>
     <p class="sub">{{ $nama }} · {{ $mobil->plat_nomor }}</p>
 
